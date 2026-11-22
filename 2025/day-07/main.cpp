@@ -5,7 +5,7 @@
 
 int64_t part_1()
 {
-    auto lines = mbq::read_lines(AOC_INPUT_FILE);
+    auto lines = mbq::read_lines(AOC_INPUT_FILE) | std::ranges::to<std::vector>();
     const auto start = lines[0].find('S');
     lines[1][start] = '|';
 
@@ -34,7 +34,7 @@ int64_t part_1()
 
 int64_t part_2()
 {
-    auto lines = mbq::read_lines(AOC_INPUT_FILE);
+    auto lines = mbq::read_lines(AOC_INPUT_FILE) | std::ranges::to<std::vector>();
     const auto start = lines[0].find('S');
     lines[1][start] = '|';
 

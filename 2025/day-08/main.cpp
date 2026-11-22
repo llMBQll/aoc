@@ -43,10 +43,10 @@ std::vector<point_distance_t> calculate_distances(const std::vector<Point>& poin
     return distances;
 }
 
-std::pair<std::vector<Point>, std::vector<point_distance_t>> read_input(mbq::StringLiteral file_name)
+std::pair<std::vector<Point>, std::vector<point_distance_t>> read_input(std::string_view file_name)
 {
     std::vector<Point> points;
-    for (const auto& line : mbq::read_lines_iter(file_name))
+    for (const auto& line : mbq::read_lines(file_name))
     {
         const auto parts = mbq::split(line, ",");
         points.emplace_back(mbq::from_string_view<int64_t>(parts[0]),

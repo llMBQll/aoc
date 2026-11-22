@@ -6,8 +6,8 @@ int64_t part_1()
 {
     int64_t total = 0;
 
-    const auto line = mbq::read_lines(AOC_INPUT_FILE)[0];
-    const auto ranges = mbq::split(line, ",");
+    auto lines = mbq::read_lines(AOC_INPUT_FILE);
+    const auto ranges = mbq::split(*lines.begin(), ",");
     for (const auto& range : ranges)
     {
         const auto range_ends = mbq::split(range, "-");
@@ -33,8 +33,8 @@ int64_t part_2()
 {
     int64_t total = 0;
 
-    const auto line = mbq::read_lines(AOC_INPUT_FILE)[0];
-    const auto ranges = mbq::split(line, ",");
+    auto lines = mbq::read_lines(AOC_INPUT_FILE);
+    const auto ranges = mbq::split(*lines.begin(), ",");
     for (const auto& range : ranges)
     {
         const auto range_ends = mbq::split(range, "-");

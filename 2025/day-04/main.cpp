@@ -17,7 +17,7 @@ bool accessible(const std::vector<std::string>& grid, int64_t row, int64_t col, 
 
 int64_t part_1()
 {
-    const auto grid = mbq::read_lines(AOC_INPUT_FILE);
+    const auto grid = mbq::read_lines(AOC_INPUT_FILE) | std::ranges::to<std::vector>();
     int64_t width = grid[0].size();
     int64_t height = grid.size();
 
@@ -30,7 +30,7 @@ int64_t part_1()
 
 int64_t part_2()
 {
-    auto grid = mbq::read_lines(AOC_INPUT_FILE);
+    auto grid = mbq::read_lines(AOC_INPUT_FILE) | std::ranges::to<std::vector>();
     int64_t width = grid[0].size();
     int64_t height = grid.size();
 

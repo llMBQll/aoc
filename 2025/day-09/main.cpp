@@ -57,7 +57,7 @@ bool inside(const std::vector<Point>& points, const Point& p)
 int64_t part_1()
 {
     std::vector<Point> points;
-    for (const auto& line : mbq::read_lines_iter(AOC_INPUT_FILE))
+    for (const auto& line : mbq::read_lines(AOC_INPUT_FILE))
     {
         const auto parts = mbq::split(line, ",");
         points.emplace_back(mbq::from_string_view<int64_t>(parts[0]), mbq::from_string_view<int64_t>(parts[1]));
@@ -73,7 +73,7 @@ int64_t part_1()
 int64_t part_2()
 {
     std::vector<Point> points;
-    for (const auto& line : mbq::read_lines_iter(AOC_INPUT_FILE))
+    for (const auto& line : mbq::read_lines(AOC_INPUT_FILE))
     {
         const auto parts = mbq::split(line, ",");
         points.emplace_back(mbq::from_string_view<int64_t>(parts[0]), mbq::from_string_view<int64_t>(parts[1]));

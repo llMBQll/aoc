@@ -22,7 +22,7 @@ std::pair<std::vector<Range>, std::vector<int64_t>> read_input()
 {
     std::vector<Range> ranges;
     std::vector<int64_t> ids;
-    const auto lines = mbq::read_lines(AOC_INPUT_FILE);
+    const auto lines = mbq::read_lines(AOC_INPUT_FILE) | std::ranges::to<std::vector>();
     auto it = lines.begin();
     for (; it < lines.end(); ++it)
     {

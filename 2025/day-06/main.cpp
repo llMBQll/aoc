@@ -6,7 +6,7 @@
 
 int64_t part_1()
 {
-    const auto lines = mbq::read_lines(AOC_INPUT_FILE);
+    const auto lines = mbq::read_lines(AOC_INPUT_FILE) | std::ranges::to<std::vector>();
     const std::vector<std::vector<int64_t>> input =
         lines | std::views::take(lines.size() - 1) |
         std::views::transform([](const auto& line) { return mbq::split_convert<int64_t>(line, " "); }) |
@@ -28,7 +28,7 @@ int64_t part_1()
 
 int64_t part_2()
 {
-    auto lines = mbq::read_lines(AOC_INPUT_FILE);
+    auto lines = mbq::read_lines(AOC_INPUT_FILE) | std::ranges::to<std::vector>();
     const auto max =
         std::ranges::max_element(lines, [](const auto& lhs, const auto& rhs) { return lhs.size() < rhs.size(); });
     for (auto& line : lines)
