@@ -33,7 +33,7 @@ function(add_year YEAR)
         target_compile_definitions(${TARGET_NAME} PRIVATE
           AOC_INPUT_FILE="${INPUT_FILE}"
           AOC_TEST_INPUT_FILE="${TEST_INPUT_FILE}")
-        target_include_directories(${TARGET_NAME} PRIVATE common)
+        target_include_directories(${TARGET_NAME} PRIVATE aoc-util)
         add_dependencies(${TARGET_NAME} ${INPUT_TARGET})
       else ()
         message(WARNING "No .cpp files found in ${day_dir}")
