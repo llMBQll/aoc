@@ -2,6 +2,8 @@
 #include "run.hpp"
 #include "string.hpp"
 
+#include <algorithm>
+
 int64_t part_1()
 {
     const auto lines = mbq::read_lines(AOC_INPUT_FILE);
