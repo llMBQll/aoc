@@ -2,22 +2,22 @@
 
 #include <functional>
 #include <future>
+#include <mutex>
 #include <queue>
+#include <thread>
 
 namespace mbq
 {
     class JobQueue
     {
     public:
-        explicit JobQueue(size_t num_threads)
+        explicit JobQueue(size_t num_threads) : _running{true}
         {
-            while (num_threads > 0)
-            {
-                num_threads -= 1;
+            _workers.reserve(num_threads);
+            for (size_t i = 0; i < num_threads; ++i)
                 _workers.push_back(make_worker());
-            }
-            _running = true;
         }
+
         ~JobQueue()
         {
             stop();
@@ -25,7 +25,11 @@ namespace mbq
 
         void stop()
         {
-            _running = false;
+            {
+                std::scoped_lock lock(_job_mutex);
+                _running = false;
+            }
+
             _condition.notify_all();
             for (auto& worker : _workers)
             {
