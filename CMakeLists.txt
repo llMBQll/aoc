@@ -43,3 +43,4 @@ function(add_year YEAR)
 endfunction()
 
 add_year(2025)
+add_year(2026)
