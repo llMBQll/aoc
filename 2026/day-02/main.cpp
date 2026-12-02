@@ -4,13 +4,12 @@
 #include <algorithm>
 #include <array>
 #include <cstdint>
-#include <ranges>
 #include <string_view>
-
-constexpr static std::string_view WAYPOINTS{"roygbv"};
 
 int64_t part_1()
 {
+    constexpr static std::string_view WAYPOINTS{"roygbv"};
+
     const auto program = *mbq::read_lines(AOC_INPUT_FILE).begin();
 
     size_t index = 0;
@@ -33,30 +32,30 @@ int64_t part_1()
 
 int64_t part_2()
 {
-    auto program = *mbq::read_lines(AOC_INPUT_FILE).begin();
-
-    std::array<int64_t, 26> lookup{};
-    for (const auto [index, waypoint] : WAYPOINTS | std::views::reverse | std::views::enumerate)
-        lookup[waypoint - 'a'] = index + 1;
-    lookup['r' - 'a'] = 0;
-    std::ranges::sort(program, [&lookup](char lhs, char rhs) { return lookup[lhs - 'a'] < lookup[rhs - 'a']; });
-
-    size_t index = 0;
-    size_t distance = 0;
+    const auto program = *mbq::read_lines(AOC_INPUT_FILE).begin();
+    std::array<int64_t, 26> counts{};
     for (const char next : program)
+        counts[next - 'a']++;
+
+    // Original order "roygbv" reversed apart from "r". Ensures max distance between steps.
+    constexpr static std::string_view ORDER{"rvbgyo"};
+
+    int64_t total_distance = 0;
+    char last = 'r';
+    for (const char current : ORDER)
     {
-        for (size_t i = 1; i <= WAYPOINTS.size(); ++i)
-        {
-            ++distance;
-            if (WAYPOINTS[(index + i) % WAYPOINTS.size()] == next)
-            {
-                index = (index + i) % WAYPOINTS.size();
-                break;
-            }
-        }
+        int64_t count = counts[current - 'a'];
+        if (count == 0)
+            continue;
+
+        const int64_t distance = ORDER.size() - (std::ranges::find(ORDER, current) - std::ranges::find(ORDER, last));
+        total_distance += distance;
+        total_distance += (count - 1) * ORDER.size();
+
+        last = current;
     }
 
-    return distance;
+    return total_distance;
 }
 
 int main()
