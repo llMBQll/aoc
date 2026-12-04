@@ -7,12 +7,12 @@
 #include <cstdint>
 #include <utility>
 
-int64_t part_1()
+size_t part_1()
 {
-    std::array<int64_t, 1000> id_counts{};
+    std::array<size_t, 1000> id_counts{};
     for (const auto& line : mbq::read_lines(AOC_INPUT_FILE))
     {
-        const int64_t id = mbq::from_string_view<int64_t>(line);
+        const auto id = mbq::from_string_view<size_t>(line);
         id_counts[id]++;
     }
 
@@ -31,17 +31,17 @@ int64_t part_1()
     return max_counts[0] * max_counts[1] * max_counts[2];
 }
 
-int64_t part_2()
+size_t part_2()
 {
     std::array<int64_t, 1000> id_counts{};
     for (const auto& line : mbq::read_lines(AOC_INPUT_FILE))
     {
-        const int64_t id = mbq::from_string_view<int64_t>(line);
+        const auto id = mbq::from_string_view<size_t>(line);
         id_counts[id]++;
     }
 
     // Initialize with max element so that all found will be smaller or equal
-    const size_t max = std::ranges::max_element(id_counts) - id_counts.begin();
+    const auto max = static_cast<size_t>(std::ranges::max_element(id_counts) - id_counts.begin());
 
     std::array<size_t, 3> min_counts{max, max, max};
     for (size_t index = 0; index < id_counts.size(); ++index)

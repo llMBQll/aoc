@@ -73,7 +73,7 @@ int64_t part_2_dfs(cache_type& cache, map_type& map, const std::string& name, co
     int64_t total = 0;
     auto& dest = map[name];
     for (const auto& new_name : dest)
-        total += part_2_dfs(cache, map, new_name, dac | name == "dac", fft | name == "fft");
+        total += part_2_dfs(cache, map, new_name, dac || name == "dac", fft || name == "fft");
 
     cache[{name, dac, fft}] = total;
 

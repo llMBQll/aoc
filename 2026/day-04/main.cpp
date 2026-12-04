@@ -1,7 +1,6 @@
 #include "io.hpp"
 #include "run.hpp"
 
-#include <cstdint>
 #include <ranges>
 #include <string>
 
@@ -9,7 +8,6 @@ bool valid_sequence(const auto& barcode, size_t sequence_size)
 {
     std::string sequence(sequence_size, '?');
 
-    bool error = false;
     for (size_t i = 0; i < barcode.size(); ++i)
     {
         const char& barcode_digit = barcode[i];
@@ -32,9 +30,9 @@ bool valid_sequence(const auto& barcode, size_t sequence_size)
     return true;
 }
 
-int64_t part_1()
+size_t part_1()
 {
-    int64_t total = 0;
+    size_t total = 0;
     for (const auto& barcode : mbq::read_lines(AOC_INPUT_FILE))
     {
         for (size_t size = 1; size <= barcode.size(); ++size)
@@ -50,9 +48,9 @@ int64_t part_1()
     return total;
 }
 
-int64_t part_2()
+size_t part_2()
 {
-    int64_t total = 0;
+    size_t total = 0;
 
     const auto barcode = mbq::read_lines(AOC_INPUT_FILE) | std::views::join | std::ranges::to<std::string>();
     for (size_t size = 1; size <= barcode.size(); ++size)

@@ -46,13 +46,13 @@ int64_t part_2()
             const auto string = std::to_string(number);
             const auto view = std::string_view{string};
             const auto len = view.length();
-            for (int64_t part_len = 1; part_len <= len; ++part_len)
+            for (size_t part_len = 1; part_len <= len; ++part_len)
             {
                 const auto parts = len / part_len;
                 if (len % part_len == 0 && parts > 1)
                 {
                     bool equal = true;
-                    for (int i = 0; i < parts; ++i)
+                    for (size_t i = 0; i < parts; ++i)
                     {
                         if (view.substr(0, part_len) != view.substr(i * part_len, part_len))
                         {

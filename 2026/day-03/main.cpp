@@ -4,13 +4,13 @@
 #include <cstdint>
 #include <ranges>
 
-int64_t part_1()
+size_t part_1()
 {
     const auto forest = mbq::read_lines(AOC_INPUT_FILE) | std::ranges::to<std::vector>();
     const size_t rows = forest.size();
     const size_t cols = forest[0].size();
 
-    int64_t count = 0;
+    size_t count = 0;
     for (size_t row = 0; row + 1 < rows; ++row)
     {
         for (size_t col = 0; col + 1 < cols; ++col)
@@ -31,7 +31,7 @@ int64_t part_1()
     return count;
 }
 
-int64_t part_2()
+size_t part_2()
 {
     const auto forest = mbq::read_lines(AOC_INPUT_FILE) | std::ranges::to<std::vector>();
     const auto rows = static_cast<int64_t>(forest.size());
@@ -43,12 +43,12 @@ int64_t part_2()
         return forest[static_cast<size_t>(row)][static_cast<size_t>(col)];
     };
 
-    int64_t count = 0;
+    size_t count = 0;
     for (int64_t row = 0; row + 1 < rows; ++row)
     {
         for (int64_t col = 0; col + 1 < cols; ++col)
         {
-            if (forest[row][col] != '#')
+            if (forest[static_cast<size_t>(row)][static_cast<size_t>(col)] != '#')
                 continue;
 
             for (int64_t i = 1; row + i < rows; ++i)

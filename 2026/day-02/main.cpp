@@ -3,10 +3,9 @@
 
 #include <algorithm>
 #include <array>
-#include <cstdint>
 #include <string_view>
 
-int64_t part_1()
+size_t part_1()
 {
     constexpr static std::string_view WAYPOINTS{"roygbv"};
 
@@ -30,25 +29,26 @@ int64_t part_1()
     return distance;
 }
 
-int64_t part_2()
+size_t part_2()
 {
     const auto program = *mbq::read_lines(AOC_INPUT_FILE).begin();
-    std::array<int64_t, 26> counts{};
+    std::array<size_t, 26> counts{};
     for (const char next : program)
-        counts[next - 'a']++;
+        counts[static_cast<size_t>(next - 'a')]++;
 
     // Original order "roygbv" reversed apart from "r". Ensures max distance between steps.
     constexpr static std::string_view ORDER{"rvbgyo"};
 
-    int64_t total_distance = 0;
+    size_t total_distance = 0;
     char last = 'r';
     for (const char current : ORDER)
     {
-        int64_t count = counts[current - 'a'];
+        const auto count = counts[static_cast<size_t>(current - 'a')];
         if (count == 0)
             continue;
 
-        const int64_t distance = ORDER.size() - (std::ranges::find(ORDER, current) - std::ranges::find(ORDER, last));
+        const auto distance =
+            ORDER.size() - static_cast<size_t>(std::ranges::find(ORDER, current) - std::ranges::find(ORDER, last));
         total_distance += distance;
         total_distance += (count - 1) * ORDER.size();
 

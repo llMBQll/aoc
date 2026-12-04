@@ -3,13 +3,14 @@
 
 bool accessible(const std::vector<std::string>& grid, int64_t row, int64_t col, int64_t width, int64_t height)
 {
-    if (grid[row][col] != '@')
+    if (grid[static_cast<size_t>(row)][static_cast<size_t>(col)] != '@')
         return false;
 
     int64_t count = 0;
     for (int64_t r = row - 1; r <= row + 1; ++r)
         for (int64_t c = col - 1; c <= col + 1; ++c)
-            if (r >= 0 && r < height && c >= 0 && c < width && (r != row || c != col) && grid[r][c] == '@')
+            if (r >= 0 && r < height && c >= 0 && c < width && (r != row || c != col) &&
+                grid[static_cast<size_t>(r)][static_cast<size_t>(c)] == '@')
                 ++count;
 
     return count < 4;
@@ -18,8 +19,8 @@ bool accessible(const std::vector<std::string>& grid, int64_t row, int64_t col, 
 int64_t part_1()
 {
     const auto grid = mbq::read_lines(AOC_INPUT_FILE) | std::ranges::to<std::vector>();
-    int64_t width = grid[0].size();
-    int64_t height = grid.size();
+    const auto width = static_cast<int64_t>(grid[0].size());
+    const auto height = static_cast<int64_t>(grid.size());
 
     int64_t count = 0;
     for (int64_t row = 0; row < height; ++row)
@@ -31,8 +32,8 @@ int64_t part_1()
 int64_t part_2()
 {
     auto grid = mbq::read_lines(AOC_INPUT_FILE) | std::ranges::to<std::vector>();
-    int64_t width = grid[0].size();
-    int64_t height = grid.size();
+    const auto width = static_cast<int64_t>(grid[0].size());
+    const auto height = static_cast<int64_t>(grid.size());
 
     int64_t count = 0;
     int64_t previous_count = 0;
@@ -44,7 +45,7 @@ int64_t part_2()
             {
                 if (accessible(grid, row, col, width, height))
                 {
-                    grid[row][col] = '.';
+                    grid[static_cast<size_t>(row)][static_cast<size_t>(col)] = '.';
                     ++count;
                 }
             }

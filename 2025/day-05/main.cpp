@@ -51,7 +51,7 @@ int64_t part_1()
         for (const auto& range : ranges)
             if (range.contains(id))
                 found.emplace(id);
-    return found.size();
+    return static_cast<int64_t>(found.size());
 }
 
 int64_t part_2()

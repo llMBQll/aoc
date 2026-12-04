@@ -82,7 +82,7 @@ void merge(circuits_t& circuits)
                 if (intersects)
                 {
                     circuits[i].insert(circuits[j].begin(), circuits[j].end());
-                    circuits.erase(circuits.begin() + j);
+                    circuits.erase(circuits.begin() + static_cast<int64_t>(j));
                     changed = true;
                     break;
                 }

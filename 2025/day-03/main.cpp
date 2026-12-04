@@ -15,9 +15,9 @@ int64_t part_n()
         for (size_t i = 0; i < N; ++i)
         {
             const auto begin = i == 0 ? bank.begin() : indices[i - 1] + 1;
-            const auto end = bank.end() - (N - i - 1);
+            const auto end = bank.end() - static_cast<int64_t>(N - i - 1);
             indices[i] = std::max_element(begin, end);
-            bank_joltage += std::pow(10, N - i - 1) * (*indices[i] - '0');
+            bank_joltage += static_cast<int64_t>(std::pow(10, N - i - 1) * (*indices[i] - '0'));
         }
         total_joltage += bank_joltage;
     }
