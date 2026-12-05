@@ -1,6 +1,7 @@
 #include "io.hpp"
 #include "run.hpp"
 #include "string.hpp"
+#include "tuple_hash.hpp" // IWYU pragma: keep - std::hash for std::tuple
 
 #include <cstdint>
 #include <ranges>
@@ -46,20 +47,7 @@ int64_t part_1()
     return part_1_dfs(map, "you");
 }
 
-struct KeyHash
-{
-    size_t operator()(const std::tuple<std::string, bool, bool>& key) const
-    {
-        // Tuple hashing from https://stackoverflow.com/a/7115547
-        const auto [name, dac, fft] = key;
-        size_t h = std::hash<std::string>{}(name);
-        h ^= std::hash<bool>{}(dac) + 0x9e3779b9 + (h << 6) + (h >> 2);
-        h ^= std::hash<bool>{}(fft) + 0x9e3779b9 + (h << 6) + (h >> 2);
-        return h;
-    }
-};
-
-using cache_type = std::unordered_map<std::tuple<std::string, bool, bool>, int64_t, KeyHash>;
+using cache_type = std::unordered_map<std::tuple<std::string, bool, bool>, int64_t>;
 
 int64_t part_2_dfs(cache_type& cache, map_type& map, const std::string& name, const bool dac, const bool fft)
 {
