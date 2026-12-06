@@ -4,12 +4,10 @@
 
 #include <algorithm>
 #include <array>
-#include <cassert>
 #include <cmath>
 #include <cstdint>
 #include <format>
 #include <inplace_vector>
-#include <print>
 #include <ranges>
 #include <string_view>
 #include <unordered_map>
@@ -44,7 +42,8 @@ std::optional<std::vector<size_t>> find_edge(const grid_type& grid,
                                              const size_t step = 1,
                                              std::vector<size_t> path = {})
 {
-    if (std::ranges::find(path, a) != path.end())
+    // Due to constraints we can only move in a stright line so we only check if we are not going back
+    if (path.size() > 1 && path[path.size() - 2] == a)
         return std::nullopt;
     path.push_back(a);
 
@@ -68,8 +67,9 @@ std::optional<std::vector<size_t>> find_edge(const grid_type& grid,
     return std::nullopt;
 }
 
-std::vector<size_t>
-parallel(const grid_type& grid, const std::vector<size_t>& current_line, const std::vector<size_t>& previous_line)
+std::vector<size_t> next_parallel_line(const grid_type& grid,
+                                       const std::vector<size_t>& current_line,
+                                       const std::vector<size_t>& previous_line)
 {
     const auto line_contains = [](const std::vector<size_t>& line, const int64_t index, const size_t id) -> bool {
         if (index < 0 || static_cast<size_t>(index) >= line.size())
@@ -117,7 +117,7 @@ size_t part_1()
     });
 
     for (size_t i = 0; i < a / 2; ++i)
-        prev = std::exchange(current, parallel(grid, current, prev));
+        prev = std::exchange(current, next_parallel_line(grid, current, prev));
 
     return current[a / 2];
 }
@@ -137,53 +137,40 @@ std::string part_2()
         return find_edge(grid, corners[0], corners[2], a);
     });
 
-    std::vector<std::vector<size_t>> untangled;
-    for (size_t i = 0; i < a; ++i)
-    {
-        untangled.push_back(current);
-        prev = std::exchange(current, parallel(grid, current, prev));
-    }
-
     const std::array<std::pair<int64_t, int64_t>, 3> target_points = {
         std::make_pair(47, 30),
         std::make_pair(29, 59),
         std::make_pair(56, 35),
     };
+
     std::array<std::array<std::pair<int64_t, int64_t>, 4>, 4> point_variants;
-    for (const auto [index, id] : std::array<size_t, 4>{1, 2, 3, 2026} | std::views::enumerate)
+    for (int64_t row = 0; row < static_cast<int64_t>(a); ++row)
     {
-        for (size_t row = 0; row < untangled.size(); ++row)
+        for (const auto [sindex, id] : std::array<size_t, 4>{1, 2, 3, 2026} | std::views::enumerate)
         {
-            for (size_t col = 0; col < untangled[row].size(); ++col)
+            const auto index = static_cast<size_t>(sindex);
+            const auto it = std::ranges::find(current, id);
+            if (it != current.end())
             {
-                if (untangled[row][col] == id)
-                {
-                    point_variants[0][static_cast<size_t>(index)] = {static_cast<int64_t>(row),
-                                                                     static_cast<int64_t>(col)};
-                    point_variants[1][static_cast<size_t>(index)] = {-static_cast<int64_t>(row),
-                                                                     static_cast<int64_t>(col)};
-                    point_variants[2][static_cast<size_t>(index)] = {static_cast<int64_t>(row),
-                                                                     -static_cast<int64_t>(col)};
-                    point_variants[3][static_cast<size_t>(index)] = {-static_cast<int64_t>(row),
-                                                                     -static_cast<int64_t>(col)};
-                    break;
-                }
+                const auto col = it - current.begin();
+                point_variants[0][index] = {row, col};
+                point_variants[1][index] = {-row, col};
+                point_variants[2][index] = {row, -col};
+                point_variants[3][index] = {-row, -col};
             }
         }
+
+        prev = std::exchange(current, next_parallel_line(grid, current, prev));
     }
 
     const auto center = static_cast<int64_t>(a / 2);
-
     for (auto& variant : point_variants)
     {
         for (size_t rotation = 0; rotation < 4; ++rotation)
         {
-            std::println("testing: {}", variant);
-
             std::array<std::pair<int64_t, int64_t>, 3> diffs{};
             for (size_t i = 0; i < 3; ++i)
                 diffs[i] = {target_points[i].first - variant[i].first, target_points[i].second - variant[i].second};
-            std::println("{}", diffs);
             if (diffs[0] == diffs[1] && diffs[1] == diffs[2])
                 return std::format("{},{}", variant[3].first + diffs[0].first, variant[3].second + diffs[0].second);
 
