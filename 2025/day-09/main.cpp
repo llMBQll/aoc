@@ -1,13 +1,10 @@
 #include "io.hpp"
 #include "job_queue.hpp"
+#include "point.hpp"
 #include "run.hpp"
 #include "string.hpp"
 
-struct Point
-{
-    int64_t col;
-    int64_t row;
-};
+using Point = mbq::Point<int64_t>;
 
 int64_t area(const Point& p1, const Point& p2)
 {
@@ -103,10 +100,10 @@ int64_t part_2()
                 bool ok = true;
                 for (const auto row : {row_begin, row_end})
                     for (auto col = col_begin; ok && col <= col_end; ++col)
-                        ok = inside(points, {.col = col, .row = row});
+                        ok = inside(points, {.row = row, .col = col});
                 for (const auto col : {col_begin, col_end})
                     for (auto row = row_begin; ok && row <= row_end; ++row)
-                        ok = inside(points, {.col = col, .row = row});
+                        ok = inside(points, {.row = row, .col = col});
                 if (ok)
                     thread_max_area = current_area;
             }

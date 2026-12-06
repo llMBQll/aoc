@@ -1,4 +1,5 @@
 #include "io.hpp"
+#include "point.hpp"
 #include "run.hpp"
 #include "string.hpp"
 
@@ -13,6 +14,8 @@
 #include <unordered_map>
 #include <utility>
 #include <vector>
+
+using Point = mbq::Point<int64_t>;
 
 using grid_type = std::unordered_map<size_t, std::inplace_vector<size_t, 4>>;
 
@@ -137,13 +140,13 @@ std::string part_2()
         return find_edge(grid, corners[0], corners[2], a);
     });
 
-    const std::array<std::pair<int64_t, int64_t>, 3> target_points = {
-        std::make_pair(47, 30),
-        std::make_pair(29, 59),
-        std::make_pair(56, 35),
+    const std::array<Point, 3> target_points = {
+        Point{.row = 47, .col = 30},
+        Point{.row = 29, .col = 59},
+        Point{.row = 56, .col = 35},
     };
 
-    std::array<std::array<std::pair<int64_t, int64_t>, 4>, 4> point_variants;
+    std::array<std::array<Point, 4>, 4> point_variants;
     for (int64_t row = 0; row < static_cast<int64_t>(a); ++row)
     {
         for (const auto [sindex, id] : std::array<size_t, 4>{1, 2, 3, 2026} | std::views::enumerate)
@@ -153,34 +156,33 @@ std::string part_2()
             if (it != current.end())
             {
                 const auto col = it - current.begin();
-                point_variants[0][index] = {row, col};
-                point_variants[1][index] = {-row, col};
-                point_variants[2][index] = {row, -col};
-                point_variants[3][index] = {-row, -col};
+                point_variants[0][index] = {.row = row, .col = col};
+                point_variants[1][index] = {.row = -row, .col = col};
+                point_variants[2][index] = {.row = row, .col = -col};
+                point_variants[3][index] = {.row = -row, .col = -col};
             }
         }
 
         prev = std::exchange(current, next_parallel_line(grid, current, prev));
     }
 
-    const auto center = static_cast<int64_t>(a / 2);
+    const Point center{static_cast<int64_t>(a / 2), static_cast<int64_t>(a / 2)};
     for (auto& variant : point_variants)
     {
         for (size_t rotation = 0; rotation < 4; ++rotation)
         {
-            std::array<std::pair<int64_t, int64_t>, 3> diffs{};
+            std::array<Point, 3> diffs{};
             for (size_t i = 0; i < 3; ++i)
-                diffs[i] = {target_points[i].first - variant[i].first, target_points[i].second - variant[i].second};
+                diffs[i] = target_points[i] - variant[i];
             if (diffs[0] == diffs[1] && diffs[1] == diffs[2])
-                return std::format("{},{}", variant[3].first + diffs[0].first, variant[3].second + diffs[0].second);
+                return std::format("{}", variant[3] + diffs[0]);
 
-            for (auto& [y, x] : variant)
+            for (auto& point : variant)
             {
-                const auto diff_y = center - y;
-                const auto diff_x = center - x;
+                const auto diff = center - point;
 
-                y = center - diff_x;
-                x = center + diff_y;
+                point.row = center.row - diff.col;
+                point.col = center.col + diff.row;
             }
         }
     }
