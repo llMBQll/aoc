@@ -34,6 +34,18 @@ namespace mbq
     {
         return {lhs.row + rhs.row, lhs.col + rhs.col};
     }
+
+    template <typename T>
+    Point<T> operator*(const Point<T>& lhs, T rhs)
+    {
+        return {lhs.row * rhs, lhs.col * rhs};
+    }
+
+    template <typename T>
+    Point<T> operator/(const Point<T>& lhs, T rhs)
+    {
+        return {lhs.row / rhs, lhs.col / rhs};
+    }
 } // namespace mbq
 
 template <typename T>
